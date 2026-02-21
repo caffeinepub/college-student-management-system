@@ -24,7 +24,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Pencil, Trash2, Save, X } from 'lucide-react';
+import { Pencil, Trash2, Save, X, Upload } from 'lucide-react';
+import { ExternalBlob } from '@/lib/blob-storage';
+import { Progress } from '@/components/ui/progress';
 
 interface StudentDetailModalProps {
   student: Student;
@@ -34,6 +36,10 @@ interface StudentDetailModalProps {
 export default function StudentDetailModal({ student, onClose }: StudentDetailModalProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [newPhotoBlob, setNewPhotoBlob] = useState<ExternalBlob | null>(null);
+  const [newPhotoPreview, setNewPhotoPreview] = useState<string>('');
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [isUploading, setIsUploading] = useState(false);
   
   // Convert Gender enum to string
   const getGenderString = (gender: Gender): 'male' | 'female' | 'other' => {
@@ -56,9 +62,47 @@ export default function StudentDetailModal({ student, onClose }: StudentDetailMo
   const { mutate: updateStudent, isPending: isUpdating } = useUpdateStudent();
   const { mutate: deleteStudent, isPending: isDeleting } = useDeleteStudent();
 
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsUploading(true);
+    setUploadProgress(0);
+
+    try {
+      // Read file as bytes
+      const arrayBuffer = await file.arrayBuffer();
+      const bytes = new Uint8Array(arrayBuffer);
+
+      // Create ExternalBlob with progress tracking
+      const blob = ExternalBlob.fromBytes(bytes).withUploadProgress((percentage) => {
+        setUploadProgress(percentage);
+      });
+
+      // Create preview URL
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setNewPhotoPreview(event.target?.result as string);
+      };
+      reader.readAsDataURL(file);
+
+      setNewPhotoBlob(blob);
+    } catch (error) {
+      console.error('Error uploading photo:', error);
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
   const handleUpdate = () => {
     const dobTimestamp = BigInt(new Date(editData.dateOfBirth).getTime() * 1_000_000);
     const enrollmentTimestamp = BigInt(new Date(editData.enrollmentDate).getTime() * 1_000_000);
+
+    // Use new photo if uploaded, otherwise keep existing
+    let profilePhotoUrl = student.profilePhotoUrl;
+    if (newPhotoBlob) {
+      profilePhotoUrl = newPhotoBlob.getDirectURL();
+    }
 
     updateStudent(
       {
@@ -71,11 +115,14 @@ export default function StudentDetailModal({ student, onClose }: StudentDetailMo
         course: editData.course,
         yearOfStudy: BigInt(editData.yearOfStudy),
         enrollmentDate: enrollmentTimestamp,
-        profilePhotoUrl: student.profilePhotoUrl,
+        profilePhotoUrl,
       },
       {
         onSuccess: () => {
           setIsEditing(false);
+          setNewPhotoBlob(null);
+          setNewPhotoPreview('');
+          setUploadProgress(0);
           onClose();
         },
       }
@@ -95,6 +142,8 @@ export default function StudentDetailModal({ student, onClose }: StudentDetailMo
     return new Date(Number(timestamp) / 1_000_000).toLocaleDateString();
   };
 
+  const currentPhotoUrl = newPhotoPreview || student.profilePhotoUrl || '/assets/generated/student-avatar.dim_200x200.png';
+
   return (
     <>
       <Dialog open={true} onOpenChange={onClose}>
@@ -106,11 +155,37 @@ export default function StudentDetailModal({ student, onClose }: StudentDetailMo
 
           <div className="space-y-6">
             <div className="flex items-start gap-6">
-              <img
-                src={student.profilePhotoUrl || '/assets/generated/student-avatar.dim_200x200.png'}
-                alt={student.fullName}
-                className="w-32 h-32 rounded-lg object-cover border-2 border-border"
-              />
+              <div className="relative">
+                <img
+                  src={currentPhotoUrl}
+                  alt={student.fullName}
+                  className="w-32 h-32 rounded-lg object-cover border-2 border-border"
+                />
+                {isEditing && (
+                  <div className="mt-2">
+                    <Label htmlFor="newPhoto" className="cursor-pointer">
+                      <div className="flex items-center gap-2 text-sm text-primary hover:underline">
+                        <Upload className="w-4 h-4" />
+                        Change Photo
+                      </div>
+                    </Label>
+                    <Input
+                      id="newPhoto"
+                      type="file"
+                      accept="image/*"
+                      onChange={handlePhotoUpload}
+                      className="hidden"
+                      disabled={isUploading}
+                    />
+                    {isUploading && uploadProgress > 0 && (
+                      <div className="mt-2 space-y-1">
+                        <Progress value={uploadProgress} className="h-2" />
+                        <p className="text-xs text-muted-foreground">Uploading: {uploadProgress}%</p>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
               <div className="flex-1">
                 <h3 className="text-2xl font-bold text-foreground">{student.fullName}</h3>
                 <p className="text-muted-foreground">{student.id}</p>
@@ -229,11 +304,16 @@ export default function StudentDetailModal({ student, onClose }: StudentDetailMo
           <DialogFooter className="flex gap-2">
             {isEditing ? (
               <>
-                <Button variant="outline" onClick={() => setIsEditing(false)} disabled={isUpdating}>
+                <Button variant="outline" onClick={() => {
+                  setIsEditing(false);
+                  setNewPhotoBlob(null);
+                  setNewPhotoPreview('');
+                  setUploadProgress(0);
+                }} disabled={isUpdating || isUploading}>
                   <X className="w-4 h-4 mr-2" />
                   Cancel
                 </Button>
-                <Button onClick={handleUpdate} disabled={isUpdating} className="bg-terracotta hover:bg-terracotta/90">
+                <Button onClick={handleUpdate} disabled={isUpdating || isUploading} className="bg-terracotta hover:bg-terracotta/90">
                   <Save className="w-4 h-4 mr-2" />
                   {isUpdating ? 'Saving...' : 'Save Changes'}
                 </Button>

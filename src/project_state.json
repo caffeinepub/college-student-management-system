@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 3,
+  "projectStateVersion": 5,
   "summary": "Website for online diploma college student attendance and biodata management",
   "architectural_notes": [
     "Web-based application for diploma college administration",
@@ -8,7 +8,6 @@
   ],
   "known_issues": [],
   "isFixRequest": false,
-  "imageRequirements": "## Required Images\n- Academic diploma scroll icon in line art style (diploma-icon.dim_128x128.png)\n- Student silhouette avatar placeholder illustration (student-avatar.dim_200x200.png)",
   "existing_features": [
     {
       "id": "feature-create-a-student-registration-form-with-fields-for-all-biodata-information-including-file-upload-for-profile-photo",
@@ -47,6 +46,22 @@
       "title": "Design a professional academic interface with a clean, organized layout suitable for educational institutions, using warm earth tones (terracotta, sage green, cream) with clear typography and intuitive navigation between biodata and attendance sections",
       "reqIds": [
         "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-connect-frontend-student-registration-form-to-backend-createstudent-function-ensuring-all-form-fields-map-to-the-backend-student-data-model-and-profile-photo-uploads-are-handled-correctly",
+      "title": "Connect frontend student registration form to backend createStudent function, ensuring all form fields map to the backend Student data model and profile photo uploads are handled correctly",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-connect-frontend-student-directory-to-backend-listallstudents-function-with-real-time-data-fetching-search-and-filtering-capabilities",
+      "title": "Connect frontend student directory to backend listAllStudents function with real-time data fetching, search, and filtering capabilities",
+      "reqIds": [
+        "REQ-15"
       ],
       "version": 1
     }
@@ -93,6 +108,62 @@
       "summary": "Implement backend functions to record attendance, retrieve attendance by student ID and date range, and generate attendance statistics",
       "reqIds": [
         "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement backend data model for Student with fields: studentId (Text), fullName (Text), dateOfBirth (Text), gender (Text), contactNumber (Text), email (Text), course (Text), yearOfStudy (Nat), enrollmentDate (Text), and profilePhotoUrl (optional Text)",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Implement backend data model for AttendanceRecord with fields: studentId (Text), date (Text), status (variant of Present/Absent/Late), courseName (Text), and timestamp (Int)",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement backend CRUD functions for student records: createStudent, getStudent, updateStudent, deleteStudent, and listAllStudents with proper access control",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Implement backend attendance functions: recordAttendance to save attendance records, getAttendanceByStudent to retrieve records for a specific student within a date range, and calculateAttendanceStatistics to compute total present/absent/late counts and attendance percentage",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Connect frontend attendance marking interface to backend recordAttendance function, enabling batch recording of attendance for multiple students in a selected course",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Connect frontend attendance report to backend getAttendanceByStudent and calculateAttendanceStatistics functions, displaying real attendance history and computed statistics",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Implement backend blob storage integration for profile photos, allowing upload, retrieval, and deletion of student profile images",
+      "reqIds": [
+        "REQ-18"
       ],
       "status": "pending"
     }

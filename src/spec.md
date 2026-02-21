@@ -1,15 +1,16 @@
 # Specification
 
 ## Summary
-**Goal:** Build a student attendance and biodata management system for educational institutions.
+**Goal:** Add full-stack functionality for student attendance and biodata management with backend persistence and frontend integration.
 
 **Planned changes:**
-- Create backend data models for student biodata (ID, name, DOB, gender, contact, email, course, year, enrollment date, profile photo) and attendance records (student ID, date, status, course, timestamp)
-- Implement backend CRUD operations for student records and attendance management with statistics calculation
-- Build student registration form with profile photo upload
-- Create searchable student directory with filtering by course and year
-- Develop attendance marking interface with date/course selectors and quick status toggles
-- Build attendance report page with history, statistics, and date range filtering
-- Design professional academic UI with warm earth tones (terracotta, sage green, cream) and clear navigation between biodata and attendance sections
+- Implement backend data models for Student (with biodata fields) and AttendanceRecord (with status variants)
+- Create backend CRUD functions for student records with role-based access control
+- Implement backend attendance functions for recording, retrieving, and calculating statistics
+- Add backend blob storage integration for profile photo uploads
+- Connect frontend student registration form to backend createStudent function
+- Connect frontend student directory to backend listAllStudents with search and filtering
+- Connect frontend attendance marking interface to backend recordAttendance for batch recording
+- Connect frontend attendance report to backend attendance queries and statistics calculation
 
-**User-visible outcome:** Users can register students with complete biodata including photos, browse and search the student directory, mark daily attendance for courses, and view detailed attendance reports with statistics and percentages.
+**User-visible outcome:** Users can register students with complete biodata and profile photos, view a live student directory with search and filtering, mark attendance for multiple students by course, and view detailed attendance reports with real-time statistics—all persisted to the backend canister.

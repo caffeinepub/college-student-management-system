@@ -7,9 +7,9 @@
   "frontend/src/components/Navigation.tsx": "Navigation component with grouped links for Student Management and Attendance Tracking sections, with active route highlighting.",
   "frontend/src/components/LoginButton.tsx": "Authentication button component handling login/logout with Internet Identity, including loading states and query cache clearing on logout.",
   "frontend/src/components/ProfileSetupModal.tsx": "Modal dialog for first-time user profile setup, collecting name and role (admin/teacher) with form validation.",
-  "frontend/src/components/StudentRegistrationForm.tsx": "Comprehensive student registration form with all biodata fields, photo upload with preview, validation, and success feedback.",
+  "frontend/src/components/StudentRegistrationForm.tsx": "Student registration form with full backend integration using blob-storage component (ExternalBlob) for profile photo uploads with progress tracking, proper type conversions for dates and enums, and success feedback.",
   "frontend/src/components/StudentDirectory.tsx": "Student directory with search, course/year filtering, responsive card grid layout, and click-to-view-details functionality.",
-  "frontend/src/components/StudentDetailModal.tsx": "Modal displaying full student details with inline editing capability, update/delete actions, and confirmation dialogs; correctly handles Gender enum conversion between backend enum and string representation.",
+  "frontend/src/components/StudentDetailModal.tsx": "Modal displaying full student details with inline editing capability including profile photo upload/update using blob-storage component, proper Gender enum conversion, and delete confirmation dialog.",
   "frontend/src/components/AttendanceMarking.tsx": "Attendance marking interface with date/course selection, student list with Present/Absent/Late toggle buttons, and batch save functionality.",
   "frontend/src/components/AttendanceReport.tsx": "Table view of attendance records sorted by date with color-coded status badges (green/yellow/red); correctly compares AttendanceStatus enum values.",
   "frontend/src/components/AttendanceStatistics.tsx": "Statistics dashboard showing total records, present/late/absent counts, and attendance percentage with progress bar; correctly filters records using AttendanceStatus enum comparison.",
@@ -19,5 +19,6 @@
   "frontend/src/pages/AttendanceReportPage.tsx": "Page displaying student selector, date range filters, attendance statistics, and detailed attendance history table.",
   "frontend/src/index.css": "Global styles with warm academic color palette (terracotta, sage green, cream) using OKLCH color system for both light and dark modes.",
   "frontend/tailwind.config.js": "Tailwind configuration extended with academic color palette (terracotta, sage, cream), custom fonts (Inter, Merriweather), and design tokens.",
-  "frontend/src/main.tsx": "Application entry point with QueryClient, InternetIdentityProvider, ThemeProvider, and Toaster setup."
+  "frontend/src/main.tsx": "Application entry point with QueryClient, InternetIdentityProvider, ThemeProvider, and Toaster setup.",
+  "frontend/src/lib/blob-storage.ts": "ExternalBlob class implementation for handling blob storage with methods for creating blobs from bytes or URLs, upload progress tracking, and generating direct URLs for browser-cached access using proper Uint8Array instantiation."
 }

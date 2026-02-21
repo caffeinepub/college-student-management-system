@@ -1,192 +1,108 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Student Portal Frontend Implementation",
+  "title": "Add full-stack functionality for student attendance and biodata management",
   "requirements": [
     {
-      "id": "REQ-5",
-      "summary": "Create student registration form with biodata fields and profile photo upload",
+      "id": "REQ-14",
+      "summary": "Connect frontend student registration form to backend createStudent function with profile photo upload handling",
       "acceptanceCriteria": [
-        "Form includes all biodata fields with appropriate input types",
-        "Form validation ensures required fields are filled",
-        "Profile photo can be uploaded and previewed",
-        "Success/error feedback is displayed after submission"
+        "StudentRegistrationForm component calls backend createStudent mutation",
+        "Form validation ensures all required fields are populated",
+        "Profile photo is uploaded and URL is stored in student record",
+        "Success and error states are displayed with toast notifications"
       ],
       "file_operations": [
         {
           "path": "frontend/src/components/StudentRegistrationForm.tsx",
-          "operation": "create",
-          "description": "Create a comprehensive student registration form component with fields for student ID, full name, date of birth, gender (dropdown), contact number, email, course/program, year of study, enrollment date, and profile photo upload. Use the blob-storage component to handle profile photo uploads via ExternalBlob.fromBytes() and track upload progress with withUploadProgress(). Include form validation for required fields, email format validation, and phone number format. Show preview of uploaded photo. Display success/error messages using toast notifications. Verify the blob-storage component's usage instructions before implementing."
+          "operation": "modify",
+          "description": "Update form to use blob-storage component for profile photo uploads. Replace the current photo input with ExternalBlob.fromBytes() to handle file uploads with progress tracking. Map all form fields (studentId, fullName, dateOfBirth, gender, contactNumber, email, course, yearOfStudy, enrollmentDate) to match the backend Student data model. Call the backend createStudent function with profilePhotoUrl obtained from the uploaded blob's getDirectURL(). Include upload progress indicator. Verify the blob-storage component's usage instructions before implementing."
         },
         {
-          "path": "frontend/src/hooks/useCreateStudent.ts",
-          "operation": "create",
-          "description": "Create a React Query mutation hook for creating students that calls the backend createStudent method with all biodata fields including the profile photo URL from the uploaded ExternalBlob. Handle loading states, success callbacks, and error handling with appropriate user feedback."
-        },
-        {
-          "path": "frontend/src/pages/RegisterStudentPage.tsx",
-          "operation": "create",
-          "description": "Create a page component that renders the StudentRegistrationForm with proper layout, heading, and navigation. Include authorization guard using the authorization component to ensure only authenticated users with appropriate permissions can access this page. Verify the authorization component's usage instructions before implementing."
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Update the createStudent mutation to accept all Student model fields including profilePhotoUrl. Ensure the mutation calls backend createStudent with parameters: id, fullName, dateOfBirth (as bigint timestamp), gender enum, contactNumber, emailAddress, course, yearOfStudy (as bigint), enrollmentDate (as bigint timestamp), and profilePhotoUrl. Add proper type conversions for date fields and numeric fields. Keep existing toast notifications for success/error states."
         }
       ]
     },
     {
-      "id": "REQ-6",
-      "summary": "Create student directory page with search, filtering, and detail views",
+      "id": "REQ-15",
+      "summary": "Connect frontend student directory to backend listAllStudents with real-time data fetching, search, and filtering",
       "acceptanceCriteria": [
-        "Displays students in a table or card layout",
-        "Supports search by name or student ID",
-        "Allows filtering by course/program and year",
-        "Clicking a student shows their full biodata details"
+        "StudentDirectory component fetches students from backend using React Query",
+        "Search by name and student ID works against live data",
+        "Course and year filters apply to backend data",
+        "Student cards display actual student information including profile photos"
       ],
       "file_operations": [
         {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Update the useGetAllStudents query to fetch from backend getAllStudents function. Ensure the query returns Student[] with all fields from the backend interface including profilePhotoUrl. Configure proper query invalidation when students are created, updated, or deleted."
+        },
+        {
           "path": "frontend/src/components/StudentDirectory.tsx",
-          "operation": "create",
-          "description": "Create a student directory component displaying students in a responsive card grid layout. Include search input for filtering by name or student ID, and dropdowns for filtering by course/program and year of study. Each card shows student photo (from profilePhotoUrl or the generated placeholder frontend/public/assets/generated/student-avatar.dim_200x200.png), name, student ID, course, and year. Cards are clickable to view full details. Use shadcn/ui Card and Input components for consistent styling."
+          "operation": "modify",
+          "description": "Update to display live student data from backend. Implement client-side search filtering on fullName and id fields from fetched data. Add course and yearOfStudy filter dropdowns that filter the backend data. Display profile photos using the profilePhotoUrl from Student records (use blob-storage component's getDirectURL() for rendering). Handle loading and error states from the query. Show student cards with all relevant fields: fullName, id, course, yearOfStudy, emailAddress, contactNumber."
         },
         {
           "path": "frontend/src/components/StudentDetailModal.tsx",
-          "operation": "create",
-          "description": "Create a modal component using shadcn/ui Dialog that displays full student biodata including profile photo, all personal information fields, and enrollment details. Include edit and delete action buttons for authorized users. Modal opens when a student card is clicked in the directory."
-        },
-        {
-          "path": "frontend/src/hooks/useGetAllStudents.ts",
-          "operation": "create",
-          "description": "Create a React Query hook that fetches all students using the backend getAllStudents method. Implement client-side caching and automatic refetching on window focus. Return loading, error, and data states for consumption by directory component."
-        },
-        {
-          "path": "frontend/src/hooks/useUpdateStudent.ts",
-          "operation": "create",
-          "description": "Create a React Query mutation hook for updating student information that calls the backend updateStudent method. Handle optimistic updates and cache invalidation after successful update."
-        },
-        {
-          "path": "frontend/src/hooks/useDeleteStudent.ts",
-          "operation": "create",
-          "description": "Create a React Query mutation hook for deleting students that calls the backend deleteStudent method. Include confirmation dialog logic and cache invalidation after successful deletion."
-        },
-        {
-          "path": "frontend/src/pages/StudentDirectoryPage.tsx",
-          "operation": "create",
-          "description": "Create a page component that renders the StudentDirectory with proper layout and navigation. Include authorization guard using the authorization component. Verify the authorization component's usage instructions before implementing."
+          "operation": "modify",
+          "description": "Update to display and edit all Student model fields from backend including profilePhotoUrl. In edit mode, allow updating profile photo using blob-storage component. Call backend updateStudent function with all fields when saving changes. Use backend deleteStudent function for deletion. Display profile photo using the blob's direct URL. Handle all Student fields: id, fullName, dateOfBirth, gender, contactNumber, emailAddress, course, yearOfStudy, enrollmentDate, profilePhotoUrl. Verify the blob-storage component's usage instructions before implementing."
         }
       ]
     },
     {
-      "id": "REQ-7",
-      "summary": "Create attendance marking interface with date, course selection, and student status toggles",
+      "id": "REQ-16",
+      "summary": "Connect frontend attendance marking interface to backend recordAttendance for batch recording",
       "acceptanceCriteria": [
-        "Can select date and course",
-        "Displays list of students for the selected course",
-        "Provides quick toggle buttons for marking attendance status",
-        "Shows visual confirmation when attendance is recorded",
-        "Prevents marking attendance for future dates"
+        "AttendanceMarking component calls backend recordAttendance for each student",
+        "Date, course, and status selections are sent to backend",
+        "Success confirmation is shown after saving attendance",
+        "Students are filtered by selected course from backend data"
       ],
       "file_operations": [
         {
           "path": "frontend/src/components/AttendanceMarking.tsx",
-          "operation": "create",
-          "description": "Create an attendance marking component with date picker (preventing future dates), course selector dropdown, and a list of students with toggle buttons for Present/Absent/Late status. Use shadcn/ui DatePicker, Select, and Button components. Fetch students filtered by selected course, display their names and photos. Show visual confirmation (toast or inline message) when attendance is successfully recorded. Include batch save functionality to record attendance for all students at once."
+          "operation": "modify",
+          "description": "Update to fetch students from backend using useGetAllStudents query. Filter the fetched student list by selected course on the frontend. When marking attendance, call backend recordAttendance function for each student with parameters: studentId, date (as bigint timestamp), status (AttendanceStatus enum: present/absent/late), and courseName. Batch-process all attendance records and show success toast when complete. Convert selected date to bigint timestamp before sending to backend. Handle loading and error states during submission."
         },
         {
-          "path": "frontend/src/hooks/useRecordAttendance.ts",
-          "operation": "create",
-          "description": "Create a React Query mutation hook for recording attendance that calls the backend recordAttendance method. Handle individual and batch attendance submissions with proper error handling and success feedback."
-        },
-        {
-          "path": "frontend/src/pages/AttendanceMarkingPage.tsx",
-          "operation": "create",
-          "description": "Create a page component that renders the AttendanceMarking interface with proper layout and authorization guard using the authorization component to ensure only authorized users can mark attendance. Verify the authorization component's usage instructions before implementing."
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add or update recordAttendance mutation that calls backend recordAttendance function with parameters matching the AttendanceRecord model. Ensure proper type conversion for date to bigint. Include toast notifications for success/error. Invalidate attendance-related queries on success."
         }
       ]
     },
     {
-      "id": "REQ-8",
-      "summary": "Create attendance report page with student history, statistics, and filtering",
+      "id": "REQ-17",
+      "summary": "Connect frontend attendance report to backend functions for displaying real attendance history and statistics",
       "acceptanceCriteria": [
-        "Displays attendance records in chronological order",
-        "Shows summary statistics at the top",
-        "Allows filtering by date range and course",
-        "Provides visual indicators for attendance patterns",
-        "Calculates and displays attendance percentage"
+        "AttendanceReportPage fetches attendance records from backend",
+        "Date range filter queries backend with start and end dates",
+        "Statistics component displays calculated present/absent/late counts and percentage",
+        "Attendance records table shows actual data with proper date formatting and status badges"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/components/AttendanceReport.tsx",
-          "operation": "create",
-          "description": "Create an attendance report component that displays a student's attendance history in a table format with columns for date, course, and status. Include summary statistics section at the top showing total days present/absent/late and overall attendance percentage. Use color-coded badges (green for present, red for absent, yellow for late) as visual indicators. Include date range picker and course filter controls using shadcn/ui components. Display records in reverse chronological order (newest first)."
-        },
-        {
-          "path": "frontend/src/components/AttendanceStatistics.tsx",
-          "operation": "create",
-          "description": "Create a statistics summary component displaying attendance metrics including total records, present count, absent count, late count, and calculated attendance percentage. Use card layout with visual indicators (icons and progress bars) to show attendance patterns. Display metrics in an easily scannable format."
-        },
-        {
-          "path": "frontend/src/hooks/useGetAttendanceByStudentAndDateRange.ts",
-          "operation": "create",
-          "description": "Create a React Query hook that fetches attendance records using the backend getAttendanceByStudentAndDateRange method. Accept studentId, startDate, and endDate parameters. Implement proper caching and refetching strategies."
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add useGetAttendanceByStudentAndDateRange query that calls backend getAttendanceByStudentAndDateRange with parameters: studentId, startDate (bigint), endDate (bigint). Return AttendanceRecord[] from backend. Add a query or utility function that calculates statistics from the fetched attendance records: count total, present, late, absent, and compute attendance percentage. Ensure query is enabled only when studentId and date range are provided."
         },
         {
           "path": "frontend/src/pages/AttendanceReportPage.tsx",
-          "operation": "create",
-          "description": "Create a page component that renders student selector, AttendanceStatistics, and AttendanceReport components with proper layout. Include authorization guard using the authorization component. Verify the authorization component's usage instructions before implementing."
-        }
-      ]
-    },
-    {
-      "id": "REQ-9",
-      "summary": "Design professional academic interface with warm earth tones and clear navigation",
-      "acceptanceCriteria": [
-        "Visual design conveys professionalism and academic context",
-        "Color scheme uses warm, educational tones consistently",
-        "Navigation clearly separates student management and attendance tracking",
-        "Layout is responsive and accessible on different screen sizes"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/index.css",
           "operation": "modify",
-          "description": "Update the global styles to implement warm earth tone color scheme using CSS custom properties. Define primary colors: terracotta (#D4735E), sage green (#88A084), cream (#F5EFE6), and complementary neutrals. Update existing CSS variables for primary, secondary, accent colors to match the academic theme. Ensure proper contrast ratios for accessibility. Add custom utility classes for academic-themed styling if needed."
+          "description": "Update to use the useGetAttendanceByStudentAndDateRange query with selected student and date range filters. Convert date picker values to bigint timestamps before querying. Calculate statistics from fetched records (total present/absent/late counts and percentage). Pass calculated statistics to AttendanceStatistics component and raw records to AttendanceReport component. Add student selector dropdown using backend student data. Handle loading and error states."
         },
         {
-          "path": "frontend/tailwind.config.js",
+          "path": "frontend/src/components/AttendanceReport.tsx",
           "operation": "modify",
-          "description": "Extend Tailwind configuration to include the academic color palette. Define custom colors for terracotta, sage-green, cream, and neutral shades. Configure theme extensions for typography to use clear, professional fonts suitable for educational interfaces. Add any custom spacing or border radius values needed for the academic aesthetic."
+          "description": "Update to display AttendanceRecord[] from backend with fields: date (convert bigint to readable format), courseName, status (use AttendanceStatus enum values). Render status badges for present/late/absent with appropriate styling. Ensure table is sortable by date. Handle empty state when no records exist."
         },
         {
-          "path": "frontend/src/components/Layout.tsx",
-          "operation": "create",
-          "description": "Create a main layout component with header containing site title 'Student Portal', navigation menu, and LoginButton. Include the generated diploma icon frontend/public/assets/generated/diploma-icon.dim_128x128.png in the header as branding. Navigation should have clear sections for 'Students' (directory and registration) and 'Attendance' (marking and reports). Use warm earth tone backgrounds and ensure responsive design with mobile-friendly navigation. Apply authorization component logic to show/hide navigation items based on user role. Verify the authorization component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/components/Navigation.tsx",
-          "operation": "create",
-          "description": "Create a navigation component with links to all main pages: Student Directory, Register Student, Mark Attendance, and Attendance Reports. Group links into 'Student Management' and 'Attendance Tracking' sections with clear visual separation. Use shadcn/ui NavigationMenu components styled with the academic color palette. Highlight active route and ensure accessibility with proper ARIA labels."
-        },
-        {
-          "path": "frontend/src/App.tsx",
+          "path": "frontend/src/components/AttendanceStatistics.tsx",
           "operation": "modify",
-          "description": "Update App component to wrap all routes with the Layout component. Add route definitions for StudentDirectoryPage (/students), RegisterStudentPage (/students/register), AttendanceMarkingPage (/attendance/mark), and AttendanceReportPage (/attendance/report). Implement route guards that check authentication status using the authorization component before allowing access to protected routes. Set StudentDirectoryPage as the default landing page for authenticated users. Verify the authorization component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/components/LoginButton.tsx",
-          "operation": "create",
-          "description": "Create a LoginButton component following the authorization component's usage instructions. Implement login/logout functionality using useInternetIdentity hook. Display 'Login' when not authenticated and 'Logout' when authenticated. Handle loginStatus states (logging-in) with disabled state and loading text. Clear query cache on logout using queryClient.clear(). Style button with academic color scheme. Verify the authorization component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/components/ProfileSetupModal.tsx",
-          "operation": "create",
-          "description": "Create a modal component for first-time user profile setup following the authorization component's usage instructions. Display modal when user logs in without an existing profile (getCallerUserProfile returns null). Include form field for user name and role selection. Prevent modal flash by using proper loading state checks (actorFetching, isLoading, isFetched). Call saveCallerUserProfile on form submission. Use shadcn/ui Dialog component styled with academic theme. Verify the authorization component's usage instructions before implementing."
-        },
-        {
-          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
-          "operation": "create",
-          "description": "Create a React Query hook following the authorization component's usage instructions to fetch the current user's profile. Query the backend getCallerUserProfile method. Return custom state that includes actorFetching to prevent profile setup modal flash. Enable query only when actor is available and not fetching. Set retry to false. Use queryKey 'currentUserProfile' for caching."
-        },
-        {
-          "path": "frontend/src/hooks/useSaveCallerUserProfile.ts",
-          "operation": "create",
-          "description": "Create a React Query mutation hook that saves the user profile by calling the backend saveCallerUserProfile method. Invalidate the 'currentUserProfile' query after successful save. Handle errors gracefully with user feedback."
+          "description": "Update to receive and display computed statistics from parent component: total records count, present count, late count, absent count, and attendance percentage. Use the existing card grid layout with progress bar for percentage visualization. Ensure all values are derived from real backend data."
         }
       ]
     }

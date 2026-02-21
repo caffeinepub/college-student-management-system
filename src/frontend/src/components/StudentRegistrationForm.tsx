@@ -7,6 +7,8 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Loader2, Upload, X } from 'lucide-react';
+import { ExternalBlob } from '@/lib/blob-storage';
+import { Progress } from '@/components/ui/progress';
 
 export default function StudentRegistrationForm() {
   const [formData, setFormData] = useState({
@@ -19,10 +21,11 @@ export default function StudentRegistrationForm() {
     course: '',
     yearOfStudy: '1',
     enrollmentDate: '',
-    profilePhotoUrl: '',
   });
   const [photoPreview, setPhotoPreview] = useState<string>('');
+  const [photoBlob, setPhotoBlob] = useState<ExternalBlob | null>(null);
   const [uploadProgress, setUploadProgress] = useState(0);
+  const [isUploading, setIsUploading] = useState(false);
 
   const { mutate: createStudent, isPending } = useCreateStudent();
 
@@ -34,22 +37,45 @@ export default function StudentRegistrationForm() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // For now, use a placeholder URL since blob storage requires ExternalBlob
-    // In production, this would use ExternalBlob.fromBytes()
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const dataUrl = event.target?.result as string;
-      setPhotoPreview(dataUrl);
-      setFormData((prev) => ({ ...prev, profilePhotoUrl: dataUrl }));
-    };
-    reader.readAsDataURL(file);
+    setIsUploading(true);
+    setUploadProgress(0);
+
+    try {
+      // Read file as bytes
+      const arrayBuffer = await file.arrayBuffer();
+      const bytes = new Uint8Array(arrayBuffer);
+
+      // Create ExternalBlob with progress tracking
+      const blob = ExternalBlob.fromBytes(bytes).withUploadProgress((percentage) => {
+        setUploadProgress(percentage);
+      });
+
+      // Create preview URL
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setPhotoPreview(event.target?.result as string);
+      };
+      reader.readAsDataURL(file);
+
+      setPhotoBlob(blob);
+    } catch (error) {
+      console.error('Error uploading photo:', error);
+    } finally {
+      setIsUploading(false);
+    }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     const dobTimestamp = BigInt(new Date(formData.dateOfBirth).getTime() * 1_000_000);
     const enrollmentTimestamp = BigInt(new Date(formData.enrollmentDate).getTime() * 1_000_000);
+
+    // Get profile photo URL from blob storage or use default
+    let profilePhotoUrl = '/assets/generated/student-avatar.dim_200x200.png';
+    if (photoBlob) {
+      profilePhotoUrl = photoBlob.getDirectURL();
+    }
 
     createStudent(
       {
@@ -62,7 +88,7 @@ export default function StudentRegistrationForm() {
         course: formData.course,
         yearOfStudy: BigInt(formData.yearOfStudy),
         enrollmentDate: enrollmentTimestamp,
-        profilePhotoUrl: formData.profilePhotoUrl || '/assets/generated/student-avatar.dim_200x200.png',
+        profilePhotoUrl,
       },
       {
         onSuccess: () => {
@@ -76,9 +102,10 @@ export default function StudentRegistrationForm() {
             course: '',
             yearOfStudy: '1',
             enrollmentDate: '',
-            profilePhotoUrl: '',
           });
           setPhotoPreview('');
+          setPhotoBlob(null);
+          setUploadProgress(0);
         },
       }
     );
@@ -212,7 +239,8 @@ export default function StudentRegistrationForm() {
                     type="button"
                     onClick={() => {
                       setPhotoPreview('');
-                      setFormData((prev) => ({ ...prev, profilePhotoUrl: '' }));
+                      setPhotoBlob(null);
+                      setUploadProgress(0);
                     }}
                     className="absolute -top-2 -right-2 bg-destructive text-destructive-foreground rounded-full p-1 hover:bg-destructive/90"
                   >
@@ -224,20 +252,27 @@ export default function StudentRegistrationForm() {
                   <Upload className="w-8 h-8 text-muted-foreground" />
                 </div>
               )}
-              <div className="flex-1">
+              <div className="flex-1 space-y-2">
                 <Input
                   id="photo"
                   type="file"
                   accept="image/*"
                   onChange={handlePhotoUpload}
                   className="cursor-pointer"
+                  disabled={isUploading}
                 />
-                <p className="text-xs text-muted-foreground mt-1">Upload a profile photo (optional)</p>
+                <p className="text-xs text-muted-foreground">Upload a profile photo (optional)</p>
+                {isUploading && uploadProgress > 0 && (
+                  <div className="space-y-1">
+                    <Progress value={uploadProgress} className="h-2" />
+                    <p className="text-xs text-muted-foreground">Uploading: {uploadProgress}%</p>
+                  </div>
+                )}
               </div>
             </div>
           </div>
 
-          <Button type="submit" disabled={isPending} className="w-full bg-terracotta hover:bg-terracotta/90">
+          <Button type="submit" disabled={isPending || isUploading} className="w-full bg-terracotta hover:bg-terracotta/90">
             {isPending ? (
               <>
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
