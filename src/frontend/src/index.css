@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.625rem;
+        
+        /* Warm academic color palette - Light mode */
+        --background: 0.98 0.01 45;  /* Cream background */
+        --foreground: 0.25 0.02 30;  /* Dark brown text */
+        --card: 1 0 0;  /* Pure white cards */
+        --card-foreground: 0.25 0.02 30;
+        --popover: 1 0 0;
+        --popover-foreground: 0.25 0.02 30;
+        
+        /* Terracotta primary */
+        --primary: 0.58 0.12 25;  /* Terracotta */
+        --primary-foreground: 0.98 0.01 45;
+        
+        /* Sage green secondary */
+        --secondary: 0.72 0.05 145;  /* Sage green */
+        --secondary-foreground: 0.25 0.02 30;
+        
+        --muted: 0.95 0.01 45;  /* Light cream */
+        --muted-foreground: 0.50 0.02 30;
+        
+        --accent: 0.72 0.05 145;  /* Sage accent */
+        --accent-foreground: 0.25 0.02 30;
+        
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.98 0.01 45;
+        
+        --border: 0.90 0.01 45;
+        --input: 0.90 0.01 45;
+        --ring: 0.58 0.12 25;
+        
+        /* Custom academic colors */
+        --terracotta: 0.58 0.12 25;
+        --sage: 0.72 0.05 145;
+        --cream: 0.98 0.01 45;
+        
+        --chart-1: 0.58 0.12 25;
+        --chart-2: 0.72 0.05 145;
+        --chart-3: 0.65 0.15 45;
+        --chart-4: 0.50 0.10 180;
+        --chart-5: 0.70 0.08 90;
+        
+        --sidebar: 0.98 0.01 45;
+        --sidebar-foreground: 0.25 0.02 30;
+        --sidebar-primary: 0.58 0.12 25;
+        --sidebar-primary-foreground: 0.98 0.01 45;
+        --sidebar-accent: 0.95 0.01 45;
+        --sidebar-accent-foreground: 0.25 0.02 30;
+        --sidebar-border: 0.90 0.01 45;
+        --sidebar-ring: 0.58 0.12 25;
+    }
+
+    .dark {
+        /* Dark mode with warm tones */
+        --background: 0.20 0.02 30;  /* Dark brown */
+        --foreground: 0.95 0.01 45;  /* Light cream text */
+        --card: 0.25 0.02 30;
+        --card-foreground: 0.95 0.01 45;
+        --popover: 0.28 0.02 30;
+        --popover-foreground: 0.95 0.01 45;
+        
+        --primary: 0.65 0.12 25;  /* Lighter terracotta */
+        --primary-foreground: 0.20 0.02 30;
+        
+        --secondary: 0.60 0.08 145;  /* Muted sage */
+        --secondary-foreground: 0.95 0.01 45;
+        
+        --muted: 0.30 0.02 30;
+        --muted-foreground: 0.70 0.02 45;
+        
+        --accent: 0.60 0.08 145;
+        --accent-foreground: 0.95 0.01 45;
+        
+        --destructive: 0.60 0.22 25;
+        --destructive-foreground: 0.95 0.01 45;
+        
+        --border: 0.35 0.02 30;
+        --input: 0.35 0.02 30;
+        --ring: 0.65 0.12 25;
+        
+        --terracotta: 0.65 0.12 25;
+        --sage: 0.60 0.08 145;
+        --cream: 0.95 0.01 45;
+        
+        --chart-1: 0.65 0.12 25;
+        --chart-2: 0.60 0.08 145;
+        --chart-3: 0.70 0.15 45;
+        --chart-4: 0.55 0.10 180;
+        --chart-5: 0.75 0.08 90;
+        
+        --sidebar: 0.25 0.02 30;
+        --sidebar-foreground: 0.95 0.01 45;
+        --sidebar-primary: 0.65 0.12 25;
+        --sidebar-primary-foreground: 0.95 0.01 45;
+        --sidebar-accent: 0.30 0.02 30;
+        --sidebar-accent-foreground: 0.95 0.01 45;
+        --sidebar-border: 0.35 0.02 30;
+        --sidebar-ring: 0.65 0.12 25;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+@layer utilities {
+    .text-terracotta {
+        color: oklch(var(--terracotta));
+    }
+    
+    .bg-terracotta {
+        background-color: oklch(var(--terracotta));
+    }
+    
+    .text-sage {
+        color: oklch(var(--sage));
+    }
+    
+    .bg-sage {
+        background-color: oklch(var(--sage));
+    }
+    
+    .text-cream {
+        color: oklch(var(--cream));
+    }
+    
+    .bg-cream {
+        background-color: oklch(var(--cream));
+    }
+}

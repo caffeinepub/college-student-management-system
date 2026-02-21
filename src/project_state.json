@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Website for online diploma college student attendance and biodata management",
+  "architectural_notes": [
+    "Web-based application for diploma college administration",
+    "Requires student data storage and management capabilities"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Academic diploma scroll icon in line art style (diploma-icon.dim_128x128.png)\n- Student silhouette avatar placeholder illustration (student-avatar.dim_200x200.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-student-registration-form-with-fields-for-all-biodata-information-including-file-upload-for-profile-photo",
+      "title": "Create a student registration form with fields for all biodata information including file upload for profile photo",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-student-directory-page-displaying-a-searchable-and-filterable-list-of-all-students-with-their-key-biodata",
+      "title": "Create a student directory page displaying a searchable and filterable list of all students with their key biodata",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-attendance-marking-interface-with-date-selector-course-selector-and-student-list-with-present-absent-late-options",
+      "title": "Create an attendance marking interface with date selector, course selector, and student list with present/absent/late options",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-attendance-report-page-showing-individual-student-attendance-history-with-statistics-including-attendance-percentage-total-present-absent-late-days-and-date-range-filter",
+      "title": "Create an attendance report page showing individual student attendance history with statistics including attendance percentage, total present/absent/late days, and date range filter",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-professional-academic-interface-with-a-clean-organized-layout-suitable-for-educational-institutions-using-warm-earth-tones-terracotta-sage-green-cream-with-clear-typography-and-intuitive-navigation-between-biodata-and-attendance-sections",
+      "title": "Design a professional academic interface with a clean, organized layout suitable for educational institutions, using warm earth tones (terracotta, sage green, cream) with clear typography and intuitive navigation between biodata and attendance sections",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Student attendance tracking system",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Student biodata management",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Create a backend data model for students with fields: student ID, full name, date of birth, gender, contact number, email address, course/program, year of study, enrollment date, and profile photo URL",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create a backend data model for attendance records with fields: student ID, date, status (present/absent/late), course/subject name, and timestamp",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Implement backend functions to create, read, update, and delete student biodata records",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement backend functions to record attendance, retrieve attendance by student ID and date range, and generate attendance statistics",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "College Student Management System",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

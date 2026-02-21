@@ -1,0 +1,119 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-student-registration-form-with-fields-for-all-biodata-information-including-file-upload-for-profile-photo",
+      "featureTitle": "Create a student registration form with fields for all biodata information including file upload for profile photo",
+      "files": [
+        "frontend/src/components/StudentRegistrationForm.tsx",
+        "frontend/src/pages/RegisterStudentPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-student-directory-page-displaying-a-searchable-and-filterable-list-of-all-students-with-their-key-biodata",
+      "featureTitle": "Create a student directory page displaying a searchable and filterable list of all students with their key biodata",
+      "files": [
+        "frontend/src/components/StudentDetailModal.tsx",
+        "frontend/src/components/StudentDirectory.tsx",
+        "frontend/src/pages/StudentDirectoryPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-an-attendance-marking-interface-with-date-selector-course-selector-and-student-list-with-present-absent-late-options",
+      "featureTitle": "Create an attendance marking interface with date selector, course selector, and student list with present/absent/late options",
+      "files": [
+        "frontend/src/components/AttendanceMarking.tsx",
+        "frontend/src/pages/AttendanceMarkingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-an-attendance-report-page-showing-individual-student-attendance-history-with-statistics-including-attendance-percentage-total-present-absent-late-days-and-date-range-filter",
+      "featureTitle": "Create an attendance report page showing individual student attendance history with statistics including attendance percentage, total present/absent/late days, and date range filter",
+      "files": [
+        "frontend/src/components/AttendanceReport.tsx",
+        "frontend/src/components/AttendanceStatistics.tsx",
+        "frontend/src/pages/AttendanceReportPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-professional-academic-interface-with-a-clean-organized-layout-suitable-for-educational-institutions-using-warm-earth-tones-terracotta-sage-green-cream-with-clear-typography-and-intuitive-navigation-between-biodata-and-attendance-sections",
+      "featureTitle": "Design a professional academic interface with a clean, organized layout suitable for educational institutions, using warm earth tones (terracotta, sage green, cream) with clear typography and intuitive navigation between biodata and attendance sections",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/components/LoginButton.tsx",
+        "frontend/src/components/Navigation.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useGetCallerUserProfile.ts",
+        "frontend/src/hooks/useSaveCallerUserProfile.ts",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

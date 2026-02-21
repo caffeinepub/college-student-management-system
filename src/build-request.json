@@ -1,0 +1,171 @@
+{
+  "kind": "build_request",
+  "title": "Create student attendance and biodata management system",
+  "projectName": "Student Portal",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend data model for students with fields: student ID, full name, date of birth, gender, contact number, email address, course/program, year of study, enrollment date, and profile photo URL",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Student record includes all biodata fields",
+        "Each student has a unique identifier",
+        "Data persists across canister upgrades"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create a backend data model for attendance records with fields: student ID, date, status (present/absent/late), course/subject name, and timestamp",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Attendance records link to student IDs",
+        "Support multiple attendance entries per student per day for different courses",
+        "Records are timestamped and immutable once created"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement backend functions to create, read, update, and delete student biodata records",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Can add new students with complete biodata",
+        "Can retrieve student details by ID",
+        "Can update existing student information",
+        "Can list all students with pagination support"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement backend functions to record attendance, retrieve attendance by student ID and date range, and generate attendance statistics",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Can mark attendance for a student on a specific date",
+        "Can query attendance records by student and date range",
+        "Can calculate attendance percentage for a student",
+        "Prevents duplicate attendance entries for same student, course, and date"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create a student registration form with fields for all biodata information including file upload for profile photo",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form includes all biodata fields with appropriate input types",
+        "Form validation ensures required fields are filled",
+        "Profile photo can be uploaded and previewed",
+        "Success/error feedback is displayed after submission"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create a student directory page displaying a searchable and filterable list of all students with their key biodata",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Displays students in a table or card layout",
+        "Supports search by name or student ID",
+        "Allows filtering by course/program and year",
+        "Clicking a student shows their full biodata details"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Create an attendance marking interface with date selector, course selector, and student list with present/absent/late options",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Can select date and course",
+        "Displays list of students for the selected course",
+        "Provides quick toggle buttons for marking attendance status",
+        "Shows visual confirmation when attendance is recorded",
+        "Prevents marking attendance for future dates"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create an attendance report page showing individual student attendance history with statistics including attendance percentage, total present/absent/late days, and date range filter",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Displays attendance records in chronological order",
+        "Shows summary statistics at the top",
+        "Allows filtering by date range and course",
+        "Provides visual indicators for attendance patterns",
+        "Calculates and displays attendance percentage"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Design a professional academic interface with a clean, organized layout suitable for educational institutions, using warm earth tones (terracotta, sage green, cream) with clear typography and intuitive navigation between biodata and attendance sections",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visual design conveys professionalism and academic context",
+        "Color scheme uses warm, educational tones consistently",
+        "Navigation clearly separates student management and attendance tracking",
+        "Layout is responsive and accessible on different screen sizes"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use single-actor Motoko backend architecture",
+    "Do not modify immutable frontend paths including useInternetIdentity hooks and UI components"
+  ],
+  "nonGoals": [
+    "Real-time notifications or alerts",
+    "Email or SMS integration",
+    "Grade or exam management",
+    "Fee payment processing",
+    "Multi-institution or multi-campus support",
+    "Advanced analytics or reporting dashboards"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Academic diploma scroll icon in line art style (diploma-icon.dim_128x128.png)",
+      "Student silhouette avatar placeholder illustration (student-avatar.dim_200x200.png)"
+    ],
+    "edits": []
+  }
+}
